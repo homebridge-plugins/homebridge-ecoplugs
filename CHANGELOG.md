@@ -7,12 +7,13 @@ All notable changes to `@homebridge-plugins/homebridge-ecoplugs` will be documen
 ### Changes
 
 - use the UDP command port advertised by legacy FtNetManager discovery replies (usually port 80), while retaining port 80 as the fallback for invalid replies and preserving an explicit per-device `commandPort` override
-- legacy discovery now also probes devices directly: static-IP devices configured with `protocol: "legacy"` receive a unicast discovery probe every cycle, so they are found when broadcasts cannot reach Homebridge (container with bridge networking, another VLAN) and, like broadcast-discovered devices, pick up their advertised command port, name and firmware version. Devices left on `protocol: "auto"` are not probed, as they are seeded as KAB
+- legacy discovery now also probes devices directly: static-IP devices configured with `protocol: "legacy"` receive a unicast discovery probe every cycle, so they are found when broadcasts cannot reach Homebridge (container with bridge networking, another VLAN) and, like broadcast-discovered devices, pick up their advertised command port and name. An accessory that broadcasts never reached, and so was named after its device ID, is renamed to the name stored on the plug on the first start after upgrading. Devices left on `protocol: "auto"` are not probed, as they are seeded as KAB
 - legacy discovery broadcasts to each network interface's own subnet (e.g. `192.168.1.255`) in addition to `255.255.255.255`, so a device is found even when the limited broadcast leaves through another interface. Point-to-point interfaces are skipped, `localOnly` keeps probes off public subnets, and `bindAddress` limits the extra broadcast to the pinned interface
 - legacy discovery probes now carry the current local date and time, as the original ECO Plugs app sends it, instead of a fixed 2016 timestamp
 - add an optional `bindAddress` setting (Advanced Options) to pin the KAB command socket and the legacy socket to one network interface, fixing intermittent `EHOSTUNREACH` on hosts with more than one interface on the same subnet; an invalid (non-IPv4) address is ignored with a warning (thanks @marckagan, #1)
 - fix static-IP legacy devices (`protocol: "legacy"`) being commanded on the KAB port (1022) instead of the legacy port (80), and correct an already-cached wrong port (thanks @marckagan, #2)
 - an explicit per-device `commandPort` is no longer overwritten by legacy discovery
+- fix static-IP devices being renamed to their device ID at every start until discovery or a beacon renamed them back (thanks @marckagan)
 - fix KAB commands and beacon ACKs never being sent on macOS, where `SO_REUSEPORT` is not supported
 - report KAB socket bind failures at warn level instead of leaving commands hanging
 - log failed legacy sends and discovery probes (visible with debug logging) instead of dropping them silently

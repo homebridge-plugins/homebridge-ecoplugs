@@ -339,7 +339,8 @@ export class EcoPlugPlatform implements DynamicPlatformPlugin {
             const kabPort = (isLegacy ? undefined : this.kabConfiguredPort(d.id, d)) ?? KAB_DEVICE_PORT;
             const device: DeviceInfo = {
                 id:             d.id,
-                name:           d.id,           // updated when beacon arrives
+                // keep a name the device reported earlier; the ID is only a placeholder for a new device
+                name:           (this.cachedAccessories.get(d.id)?.context.name as string | undefined) || d.id,
                 host:           d.host,
                 // Default port must match the chosen protocol — previously this
                 // always fell back to the KAB device port (1022) even for

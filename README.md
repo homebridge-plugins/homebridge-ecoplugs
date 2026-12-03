@@ -116,7 +116,7 @@ Use this when you want immediate startup registration without waiting for a beac
 
 ### Static-IP config for legacy devices
 
-Use this for an older (FtNetManager) device when you want immediate startup registration, or when broadcasts do not reach Homebridge (for example Homebridge in a container with bridge networking, or on a different VLAN than the device). Set `protocol` to `legacy`: the device is then also probed directly on UDP 25 and 5888 every discovery cycle, so its name, firmware and command port are picked up just as with broadcast discovery.
+Use this for an older (FtNetManager) device when you want immediate startup registration, or when broadcasts do not reach Homebridge (for example Homebridge in a container with bridge networking, or on a different VLAN than the device). Set `protocol` to `legacy`: the device is then also probed directly on UDP 25 and 5888 every discovery cycle, so its name and command port are picked up just as with broadcast discovery. The accessory takes the name stored on the plug (the one set in the ECO Plugs app).
 
 ```json
 "devices": [
