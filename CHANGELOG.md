@@ -2,7 +2,7 @@
 
 All notable changes to `@homebridge-plugins/homebridge-ecoplugs` will be documented in this file.
 
-## v1.1.0 (unreleased)
+## v1.1.0 (2026-12-16)
 
 ### Changes
 
